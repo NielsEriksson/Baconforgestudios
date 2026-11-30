@@ -7,7 +7,8 @@ import {
   Route,
   Link,
   NavLink,
-  useParams
+  useParams,
+  useLocation
 } from 'react-router-dom';
 
 import {
@@ -33,7 +34,6 @@ import './styles.css';
 const studioEmail = 'baconforgestudios@gmail.com';
 
 // Automatically uses the GitHub Pages project folder.
-// Requires vite.config.js to have the matching base path.
 const asset = (path) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
@@ -41,9 +41,6 @@ const studioLogo = asset('images/baconforge-logo.webp');
 
 // --------------------------------------------------
 // GAME DATA
-// Add artwork filenames here when they are confirmed.
-// All image paths should be relative to public/.
-// Example: images/last-orbit-cover.webp
 // --------------------------------------------------
 
 const games = [
@@ -55,62 +52,127 @@ const games = [
     year: 'Baconforge Studios',
 
     description:
-      'Last Orbit is a mobile space shooter from Baconforge Studios. Take the fight into the stars in this mobile action experience.',
+      'Enter the ultimate space battle. Take control of your spaceship, battle endless waves of enemy ships, dodge incoming attacks, and fight to survive.',
 
     longDescription:
-      'Last Orbit is a mobile space shooter. More details about its setting, gameplay systems, features, and release plans can be added here as the project information and assets are ready.',
+      'Last Orbit: Space Shooter is a fast-paced arcade space shooter where the galaxy needs a defender. Jump into exciting space battles, face endless waves of invading enemy ships, collect bonuses and power-ups, upgrade your weapons, and see how long you can survive. With simple, easy-to-learn controls and challenging survival gameplay, every run is another chance to beat your high score.',
 
     accent: 'ember',
 
     features: [
-      'Space shooter gameplay',
-      'Designed for mobile',
-      'More project details coming soon'
+      'Fast-paced space shooter gameplay',
+      'Endless waves of enemy spaceships',
+      'Powerful weapon upgrades and bonuses',
+      'Simple and easy-to-learn controls',
+      'Challenging survival and high-score gameplay'
     ],
 
-    platforms: ['Mobile'],
-    status: 'In development',
+    platforms: ['Android'],
+    status: 'Coming soon',
 
     artLabel: 'LAST ORBIT — KEY ART',
 
-    // Add the correct image paths when available.
-    cardImage: null,
-    logo: null,
-    gallery: []
+    cardImage: 'images/last-orbit-splash.webp',
+    logo: 'images/last-orbit-logo.webp',
+
+    gallery: [
+      {
+        src: 'images/last-orbit-splash.webp',
+        alt: 'Last Orbit space shooter artwork',
+        label: 'DEFEND THE GALAXY'
+      }
+    ],
+
+    storeUrl:
+      'https://play.google.com/store/apps/details?id=com.baconforgestudios.lastorbit'
   },
 
   {
     slug: 'bacon-queens',
     title: 'Bacon Queens',
     eyebrow: 'MOBILE GAME',
-    genre: 'Mobile Puzzle Game',
+    genre: 'Mobile Logic Puzzle Game',
     year: 'Baconforge Studios',
 
     description:
-      'Bacon Queens is a mobile puzzle game from Baconforge Studios. A puzzle experience made for mobile players.',
+      'A delicious twist on brain puzzles. Challenge your mind with clever Queens puzzles and a playful bacon-themed world.',
 
     longDescription:
-      'Bacon Queens is a mobile puzzle game. More details about its puzzle mechanics, theme, features, and release plans can be added here when you are ready to share them.',
+      'Bacon Queens: Royal Puzzles is a fun and addictive logic puzzle game that brings a delicious bacon-themed twist to Queens puzzles. Analyze the board, plan your moves, and find the perfect solution to clever grid-based challenges. Easy to understand but challenging to master, Bacon Queens offers an entertaining way to exercise your concentration, logical thinking, and problem-solving skills.',
 
     accent: 'steel',
 
     features: [
-      'Puzzle game experience',
-      'Designed for mobile',
-      'More project details coming soon'
+      'Fun bacon-themed Queens puzzle gameplay',
+      'Challenging logic and brain puzzles',
+      'Grid-based strategic problem-solving',
+      'Simple and intuitive gameplay',
+      'A quirky twist on classic Queens puzzles'
     ],
 
-    platforms: ['Mobile'],
-    status: 'In development',
+    platforms: ['Android'],
+    status: 'Coming soon',
 
     artLabel: 'BACON QUEENS — KEY ART',
 
-    // Add the correct image paths when available.
-    cardImage: null,
-    logo: null,
-    gallery: []
+    cardImage: 'images/bacon-queens-cover.webp',
+    logo: 'images/bacon-queens-icon.webp',
+
+    gallery: [
+      {
+        src: 'images/bacon-queens-title-screen.webp',
+        alt: 'Bacon Queens title screen',
+        label: 'WELCOME TO BACON QUEENS'
+      },
+      {
+        src: 'images/bacon-queens-gameplay-feature.webp',
+        alt: 'Bacon Queens puzzle gameplay',
+        label: 'PUZZLE GAMEPLAY'
+      },
+      {
+        src: 'images/bacon-queens-levels.webp',
+        alt: 'Bacon Queens level selection',
+        label: 'CHOOSE YOUR CHALLENGE'
+      },
+      {
+        src: 'images/bacon-queens-level-complete.webp',
+        alt: 'Bacon Queens completed puzzle',
+        label: 'PUZZLE COMPLETE'
+      }
+    ],
+
+    storeUrl:
+      'https://play.google.com/store/apps/details?id=com.baconforgestudio.baconqueens'
   }
 ];
+
+// --------------------------------------------------
+// SCROLL TO TOP / ANCHOR HANDLING
+// --------------------------------------------------
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  React.useEffect(() => {
+    if (hash) {
+      const elementId = hash.replace('#', '');
+
+      requestAnimationFrame(() => {
+        document.getElementById(elementId)?.scrollIntoView({
+          behavior: 'auto'
+        });
+      });
+    } else {
+      window.scrollTo({
+        top: 0,
+        left: 0,
+        behavior: 'auto'
+      });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
 
 // --------------------------------------------------
 // HEADER
@@ -554,6 +616,17 @@ function GameDetail() {
 
             </div>
 
+            <div className="store-links">
+              <a
+                className="button button-primary"
+                href={game.storeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View on Google Play <ArrowUpRight size={17} />
+              </a>
+            </div>
+
           </div>
 
         </section>
@@ -942,6 +1015,8 @@ function App() {
 
   return (
     <BrowserRouter basename={routerBase}>
+
+      <ScrollToTop />
 
       <Header />
 
