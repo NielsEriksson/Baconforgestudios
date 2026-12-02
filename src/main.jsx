@@ -75,13 +75,6 @@ const games = [
     cardImage: 'images/last-orbit-splash.webp',
     logo: 'images/last-orbit-logo.webp',
 
-    gallery: [
-      {
-        src: 'images/last-orbit-splash.webp',
-        alt: 'Last Orbit space shooter artwork',
-        label: 'DEFEND THE GALAXY'
-      }
-    ],
 
     storeUrl:
       'https://play.google.com/store/apps/details?id=com.baconforgestudios.lastorbit'
@@ -118,28 +111,6 @@ const games = [
     cardImage: 'images/bacon-queens-cover.webp',
     logo: 'images/bacon-queens-icon.webp',
 
-    gallery: [
-      {
-        src: 'images/bacon-queens-title-screen.webp',
-        alt: 'Bacon Queens title screen',
-        label: 'WELCOME TO BACON QUEENS'
-      },
-      {
-        src: 'images/bacon-queens-gameplay-feature.webp',
-        alt: 'Bacon Queens puzzle gameplay',
-        label: 'PUZZLE GAMEPLAY'
-      },
-      {
-        src: 'images/bacon-queens-levels.webp',
-        alt: 'Bacon Queens level selection',
-        label: 'CHOOSE YOUR CHALLENGE'
-      },
-      {
-        src: 'images/bacon-queens-level-complete.webp',
-        alt: 'Bacon Queens completed puzzle',
-        label: 'PUZZLE COMPLETE'
-      }
-    ],
 
     storeUrl:
       'https://play.google.com/store/apps/details?id=com.baconforgestudio.baconqueens'
@@ -548,6 +519,13 @@ function GameDetail() {
               <img
                 src={asset(game.cardImage)}
                 alt={`${game.title} key artwork`}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  objectPosition: 'center center',
+                  transform: 'none'
+                }}
               />
             )}
 
@@ -630,46 +608,6 @@ function GameDetail() {
           </div>
 
         </section>
-
-        {game.gallery && game.gallery.length > 0 && (
-          <section className="game-gallery section-pad">
-
-            <SectionLabel>IN THE GAME</SectionLabel>
-
-            <div className="gallery-heading">
-
-              <h2>
-                TAKE A
-                <br />
-                <em>CLOSER LOOK.</em>
-              </h2>
-
-              <p>Artwork and screens from the project.</p>
-
-            </div>
-
-            <div className={`gallery-grid gallery-${game.slug}`}>
-
-              {game.gallery.map((item, i) => (
-                <figure className="gallery-item" key={item.src}>
-
-                  <img
-                    src={asset(item.src)}
-                    alt={item.alt}
-                  />
-
-                  <figcaption>
-                    <span>0{i + 1}</span>
-                    {item.label}
-                  </figcaption>
-
-                </figure>
-              ))}
-
-            </div>
-
-          </section>
-        )}
 
         <section className="feature-section">
 
